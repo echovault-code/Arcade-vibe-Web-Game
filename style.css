@@ -1,0 +1,274 @@
+:root {
+    --primary-color: #4A90E2; /* Blue */
+    --secondary-color: #50E3C2; /* Teal */
+    --accent-color: #F5A623; /* Orange */
+    --text-color: #333;
+    --light-text-color: #eee;
+    --background-dark: #222831; /* Dark Gray */
+    --card-bg: #FFFFFF;
+    --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    --border-radius: 8px;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background-color: var(--background-dark);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.header {
+    width: 100%;
+    background-color: var(--primary-color);
+    color: var(--light-text-color);
+    padding: 20px 0;
+    text-align: center;
+    box-shadow: var(--shadow);
+    position: relative;
+    z-index: 10;
+}
+
+.header h1 {
+    font-family: 'Press Start 2P', cursive;
+    margin: 0;
+    font-size: 2.5em;
+    letter-spacing: 2px;
+    text-shadow: 3px 3px 0px rgba(0,0,0,0.2);
+}
+
+.music-toggle {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+#musicToggleButton {
+    background-color: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    color: var(--light-text-color);
+    font-size: 1.5em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease;
+}
+
+#musicToggleButton:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+.icon-play, .icon-pause {
+    line-height: 1; /* Adjust vertical alignment */
+}
+
+.hidden {
+    display: none !important;
+}
+
+.game-container {
+    background-color: var(--light-text-color);
+    margin: 20px auto;
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    max-width: 900px;
+    width: 90%;
+    text-align: center;
+    flex-grow: 1; /* Allow container to grow */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.game-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.game-section h2 {
+    font-family: 'Press Start 2P', cursive;
+    color: var(--primary-color);
+    margin-bottom: 30px;
+    font-size: 1.8em;
+}
+
+/* Game Selection Cards */
+.game-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    padding: 30px;
+    flex: 1;
+    min-width: 280px;
+    max-width: 400px;
+    border-bottom: 5px solid var(--secondary-color);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-color);
+}
+
+.card h3 {
+    font-family: 'Press Start 2P', cursive;
+    color: var(--primary-color);
+    font-size: 1.5em;
+    margin-top: 0;
+}
+
+.card p {
+    color: #666;
+    line-height: 1.6;
+    min-height: 4em; /* Ensure consistent card height */
+}
+
+.play-button, .game-start-button, .game-action-button, .game-reset-button {
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+.play-button:hover, .game-start-button:hover, .game-action-button:hover, .game-reset-button:hover {
+    background-color: #41d2b1;
+    transform: translateY(-2px);
+}
+
+/* In-game elements */
+.game-area {
+    background-color: #f9f9f9;
+    padding: 30px;
+    border-radius: var(--border-radius);
+    margin-top: 20px;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+    width: 100%;
+    max-width: 500px;
+}
+
+#quickClicker_clickButton {
+    background-color: var(--accent-color);
+    color: white;
+    padding: 20px 40px;
+    font-size: 2.2em;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 20px 0;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    width: 80%;
+}
+#quickClicker_clickButton:hover:not(:disabled) {
+    background-color: #d1871a;
+    transform: scale(1.02);
+}
+#quickClicker_clickButton:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+#quickClicker_score, #quickClicker_timer, #guessTheNumber_message, #guessTheNumber_attempts {
+    font-size: 1.6em;
+    margin: 15px 0;
+    color: var(--text-color);
+    font-weight: bold;
+}
+
+#guessTheNumber_guessInput {
+    padding: 12px;
+    margin: 15px 0;
+    font-size: 1.2em;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    width: calc(80% - 24px); /* Account for padding */
+    max-width: 300px;
+    text-align: center;
+}
+
+/* Ad Banners */
+.ad-banner-bottom, .ad-banner-in-game {
+    background-color: #f0f0f0;
+    border: 1px dashed #ccc;
+    padding: 15px;
+    margin-top: 30px;
+    width: 100%;
+    max-width: 728px; /* Standard leaderboard size */
+    color: #888;
+    font-size: 0.9em;
+    border-radius: var(--border-radius);
+}
+
+.ad-banner-in-game {
+    max-width: 300px; /* Smaller square/rectangle for in-game */
+    margin-top: 20px;
+}
+
+/* Back button */
+.back-to-selection {
+    background-color: #888;
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    font-size: 0.9em;
+    align-self: flex-start; /* Align to left within the game section */
+    transition: background-color 0.3s ease;
+}
+
+.back-to-selection:hover {
+    background-color: #666;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 1.8em;
+    }
+    .music-toggle {
+        right: 10px;
+    }
+    .game-section h2 {
+        font-size: 1.4em;
+    }
+    .game-cards {
+        flex-direction: column;
+        align-items: center;
+    }
+    .card {
+        min-width: unset;
+        width: 100%;
+    }
+    #quickClicker_clickButton {
+        font-size: 1.8em;
+        padding: 15px 30px;
+    }
+}

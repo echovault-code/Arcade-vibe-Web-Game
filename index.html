@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arcade Hub - Play & Chill!</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for attractive typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- *** AdSense Loader Script: Best practice to place in <head> *** -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2393513403481113"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+    <audio id="backgroundMusic" loop autoplay>
+        <source src="music/background_music.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <div class="header">
+        <h1>Arcade Hub</h1>
+        <div class="music-toggle">
+            <button id="musicToggleButton" aria-label="Toggle Background Music">
+                <span class="icon-play">&#9654;</span>
+                <span class="icon-pause hidden">&#10074;&#10074;</span>
+            </button>
+        </div>
+    </div>
+
+    <main class="game-container">
+        <section id="gameSelection" class="game-section active">
+            <h2>Choose Your Adventure!</h2>
+            <div class="game-cards">
+                <div class="card" data-game="quickClicker">
+                    <h3>Quick Clicker</h3>
+                    <p>Test your speed! Click as fast as you can in 10 seconds.</p>
+                    <button class="play-button" data-game="quickClicker">Play Now!</button>
+                </div>
+                <div class="card" data-game="guessTheNumber">
+                    <h3>Guess The Number</h3>
+                    <p>Can you guess the secret number between 1 and 100?</p>
+                    <button class="play-button" data-game="guessTheNumber">Play Now!</button>
+                </div>
+            </div>
+            <div class="ad-banner-bottom">
+                <!-- Replace with your actual AdSense "AdSpace 1" unit code -->
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-2393513403481113"
+                     data-ad-slot="YOUR_AD_SLOT_ID_FOR_BANNER_BOTTOM"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
+                <script>
+                     (adsbygoogle = window.adsbygoogle || []).push({});
+                </script>
+            </div>
+        </section>
+
+        <!-- Quick Clicker Game Section -->
+        <section id="quickClickerGame" class="game-section hidden">
+            <button class="back-to-selection">&larr; Back to Games</button>
+            <h2>Quick Clicker Game</h2>
+            <p>Click the button as fast as you can in 10 seconds!</p>
+            <div class="game-area">
+                <button id="quickClicker_startButton" class="game-start-button">Start Game</button>
+                <button id="quickClicker_clickButton" disabled>Click Me!</button>
+                <p id="quickClicker_score">Score: 0</p>
+                <p id="quickClicker_timer">Time Left: 10s</p>
+                <button id="quickClicker_resetButton" class="game-reset-button hidden">Play Again</button>
+            </div>
+            <div class="ad-banner-in-game">
+                <!-- Replace with your actual AdSense "AdSpace 2" unit code -->
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-2393513403481113"
+                     data-ad-slot="YOUR_AD_SLOT_ID_FOR_QUICK_CLICKER_GAME"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
+                <script>
+                     (adsbygoogle = window.adsbygoogle || []).push({});
+                </script>
+            </div>
+        </section>
+
+        <!-- Guess The Number Game Section -->
+        <section id="guessTheNumberGame" class="game-section hidden">
+            <button class="back-to-selection">&larr; Back to Games</button>
+            <h2>Guess The Number!</h2>
+            <p>I'm thinking of a number between 1 and 100.</p>
+            <div class="game-area">
+                <input type="number" id="guessTheNumber_guessInput" placeholder="Enter your guess">
+                <button id="guessTheNumber_submitGuess" class="game-action-button">Guess</button>
+                <button id="guessTheNumber_resetGame" class="game-action-button">New Game</button>
+                <p id="guessTheNumber_message"></p>
+                <p id="guessTheNumber_attempts">Attempts: 0</p>
+            </div>
+            <div class="ad-banner-in-game">
+                <!-- Replace with your actual AdSense "AdSpace 3" unit code -->
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-2393513403481113"
+                     data-ad-slot="YOUR_AD_SLOT_ID_FOR_GUESS_THE_NUMBER_GAME"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
+                <script>
+                     (adsbygoogle = window.adsbygoogle || []).push({});
+                </script>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
